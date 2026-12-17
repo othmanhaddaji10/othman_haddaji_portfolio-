@@ -87,7 +87,7 @@ function SocialLinks({ className }: { className: string }) {
             rel={item.external ? "noopener noreferrer" : undefined}
             aria-label={item.label}
             title={item.label}
-            className="inline-flex items-center justify-center p-1 text-[var(--color-warm-grey)] transition-colors duration-300 hover:text-[var(--color-black)] focus-visible:text-[var(--color-black)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-black)]"
+            className="inline-flex items-center justify-center p-1 text-[var(--color-black)]/65 transition-colors duration-300 hover:text-[var(--color-black)] focus-visible:text-[var(--color-black)] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-red-primary)]"
           >
             {item.icon}
           </a>
@@ -98,21 +98,18 @@ function SocialLinks({ className }: { className: string }) {
 }
 
 /**
- * Scroll-driven monochrome cinematic Hero Section for Othman Haddaji.
+ * Scroll-driven cinematic Hero Section for Othman Haddaji.
  *
  * Synchronized across three reversible scroll phases:
- * - Phase A (0-20%): Dark #111111 silhouette, subtle white rim lighting, medium-grey atmosphere.
- * - Phase B (20-65%): Frontal studio key-light reveal via radial mask, exposure ramp, subtle zoom-out.
- * - Phase C (65-100%): Full monochrome portrait on Warm White #F8F5EF with oversized Bodoni Moda
- *   editorial heading, Geist Mono subtitle, and discreet links.
+ * - Phase A (0-20%): #111111 dark silhouette on animated neutral studio grey with scroll prompt.
+ * - Phase B (20-65%): Radial studio light progressively reveals the natural-color portrait.
+ * - Phase C (65-100%): Bright #F2F2F2 studio backdrop, oversized #C00000 Anton display heading
+ *   layered behind the portrait, and condensed editorial metadata.
  */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const vignetteRef = useRef<HTMLDivElement | null>(null);
-  const backdropGlowRef = useRef<HTMLDivElement | null>(null);
-  const frontalLightRef = useRef<HTMLDivElement | null>(null);
+  const studioGlowRef = useRef<HTMLDivElement | null>(null);
   const portraitStageRef = useRef<HTMLDivElement | null>(null);
-  const rimLightRef = useRef<HTMLDivElement | null>(null);
   const silhouetteRef = useRef<HTMLDivElement | null>(null);
   const illuminatedRef = useRef<HTMLDivElement | null>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
@@ -129,16 +126,13 @@ export function HeroSection() {
 
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) {
-        gsap.set(section, { backgroundColor: "#F8F5EF" });
-        gsap.set(vignetteRef.current, { opacity: 0.06 });
-        gsap.set(backdropGlowRef.current, { opacity: 0.9, scale: 1 });
-        gsap.set(frontalLightRef.current, { opacity: 0.14, scale: 1 });
+        gsap.set(section, { backgroundColor: "#F2F2F2" });
+        gsap.set(studioGlowRef.current, { opacity: 0.92, scale: 1 });
         gsap.set(portraitStageRef.current, { scale: 1 });
-        gsap.set(rimLightRef.current, { opacity: 0.12 });
-        gsap.set(silhouetteRef.current, { opacity: 0.08 });
+        gsap.set(silhouetteRef.current, { opacity: 0 });
         gsap.set(illuminatedRef.current, {
           opacity: 1,
-          filter: "grayscale(1) brightness(1) contrast(1.06)",
+          filter: "brightness(1)",
           "--light-core": "100%",
           "--light-mid": "135%",
           "--light-outer": "165%",
@@ -173,50 +167,30 @@ export function HeroSection() {
         },
       });
 
-      // Phase A (0 -> 20%): Subtle rim-light readiness in dark studio atmosphere
+      // Phase A (0 -> 20%): Dark silhouette on soft grey (#D9D9D9) with moving spotlight
       timeline
         .to(
-          rimLightRef.current,
-          { opacity: 0.82, duration: 18, ease: "sine.inOut" },
-          0
-        )
-        .to(
-          backdropGlowRef.current,
-          { opacity: 0.22, scale: 0.92, duration: 18, ease: "sine.inOut" },
+          studioGlowRef.current,
+          { opacity: 0.48, scale: 0.96, duration: 18, ease: "sine.inOut" },
           0
         )
         .to(
           scrollIndicatorRef.current,
-          { opacity: 0, y: 10, duration: 12, ease: "power2.in" },
-          18
+          { opacity: 0, y: 10, duration: 10, ease: "power2.in" },
+          4
         );
 
-      // Phase B (20 -> 65%): Frontal studio key light turns on and illuminates facial features
+      // Phase B (20 -> 65%): Radial studio light progressively reveals natural skin tones
       timeline
         .to(
           section,
-          { backgroundColor: "#E4E0D8", duration: 45, ease: "power1.inOut" },
+          { backgroundColor: "#E6E6E6", duration: 45, ease: "power1.inOut" },
           20
         )
         .to(
-          vignetteRef.current,
-          { opacity: 0.3, duration: 45, ease: "power1.out" },
+          studioGlowRef.current,
+          { opacity: 0.78, scale: 1, duration: 45, ease: "power2.out" },
           20
-        )
-        .to(
-          backdropGlowRef.current,
-          { opacity: 0.72, scale: 1, duration: 45, ease: "power2.out" },
-          20
-        )
-        .to(
-          frontalLightRef.current,
-          { opacity: 0.42, scale: 1.02, duration: 24, ease: "power2.out" },
-          20
-        )
-        .to(
-          frontalLightRef.current,
-          { opacity: 0.14, scale: 1, duration: 26, ease: "power1.inOut" },
-          44
         )
         .to(
           illuminatedRef.current,
@@ -230,23 +204,18 @@ export function HeroSection() {
         .to(
           illuminatedRef.current,
           {
-            "--light-core": "56%",
-            "--light-mid": "84%",
+            "--light-core": "58%",
+            "--light-mid": "86%",
             "--light-outer": "118%",
-            filter: "grayscale(1) brightness(1.03) contrast(1.08)",
+            filter: "brightness(1)",
             duration: 45,
             ease: "power2.inOut",
           },
           20
         )
         .to(
-          rimLightRef.current,
-          { opacity: 0.16, duration: 42, ease: "power2.out" },
-          24
-        )
-        .to(
           silhouetteRef.current,
-          { opacity: 0.18, duration: 40, ease: "power1.out" },
+          { opacity: 0.12, duration: 40, ease: "power1.out" },
           25
         )
         .to(
@@ -255,26 +224,21 @@ export function HeroSection() {
           20
         );
 
-      // Phase C (65 -> 100%): Warm White #F8F5EF background & staggered identity reveal
+      // Phase C (65 -> 100%): Bright #F2F2F2 studio backdrop, oversized red heading & metadata
       timeline
         .to(
           section,
-          { backgroundColor: "#F8F5EF", duration: 22, ease: "power1.out" },
+          { backgroundColor: "#F2F2F2", duration: 22, ease: "power1.out" },
           65
         )
         .to(
-          vignetteRef.current,
-          { opacity: 0.06, duration: 22, ease: "power1.out" },
-          65
-        )
-        .to(
-          backdropGlowRef.current,
-          { opacity: 0.92, duration: 22, ease: "power1.out" },
+          studioGlowRef.current,
+          { opacity: 0.96, duration: 22, ease: "power1.out" },
           65
         )
         .to(
           silhouetteRef.current,
-          { opacity: 0.06, duration: 20, ease: "power1.out" },
+          { opacity: 0, duration: 18, ease: "power1.out" },
           65
         )
         .to(
@@ -283,7 +247,7 @@ export function HeroSection() {
             "--light-core": "100%",
             "--light-mid": "135%",
             "--light-outer": "165%",
-            filter: "grayscale(1) brightness(1) contrast(1.06)",
+            filter: "brightness(1)",
             duration: 22,
             ease: "power1.out",
           },
@@ -296,8 +260,8 @@ export function HeroSection() {
         )
         .to(
           nameRef.current,
-          { opacity: 1, y: 0, duration: 13, ease: "power3.out" },
-          70
+          { opacity: 1, y: 0, duration: 14, ease: "power3.out" },
+          69
         )
         .to(
           ".hero-reveal-role",
@@ -327,51 +291,50 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Othman Haddaji Hero"
-      className="relative h-[100svh] w-full overflow-hidden bg-[var(--color-grey-medium)]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[var(--color-studio-soft)]"
     >
-      <HeroLighting
-        vignetteRef={vignetteRef}
-        backdropGlowRef={backdropGlowRef}
-        frontalLightRef={frontalLightRef}
-      />
+      <HeroLighting studioGlowRef={studioGlowRef} />
 
+      {/* Oversized condensed uppercase heading layered BEHIND the portrait (z-[6] < z-10) */}
+      <div className="pointer-events-none absolute inset-x-0 top-[9svh] z-[6] flex justify-center px-4 text-center sm:top-[10svh] sm:px-8 lg:top-[11svh] lg:px-10">
+        <h1
+          ref={nameRef}
+          className="w-[90vw] max-w-[1520px] font-[family-name:var(--font-anton)] text-[clamp(3.25rem,13.4vw,12.5rem)] font-normal leading-[0.88] tracking-[-0.02em] text-[var(--color-red-primary)] uppercase will-change-[opacity,transform] lg:whitespace-nowrap"
+          style={{ opacity: 0, transform: "translateY(28px)" }}
+        >
+          OTHMAN HADDAJI
+        </h1>
+      </div>
+
+      {/* Centered natural-color portrait layered IN FRONT of the red heading (z-10) */}
       <HeroPortrait
         stageRef={portraitStageRef}
-        rimLightRef={rimLightRef}
         silhouetteRef={silhouetteRef}
         illuminatedRef={illuminatedRef}
       />
 
-      {/* Editorial typography layout revealed in Phase C */}
-      <div className="pointer-events-none relative z-20 mx-auto flex h-full w-full max-w-[1600px] flex-col items-center justify-between px-5 pt-6 pb-8 text-center sm:px-10 sm:pt-8 lg:px-14 lg:pt-7 lg:pb-[12svh] xl:px-20">
-        {/* Top Monumental Display Heading (85-90% width on desktop) */}
-        <div className="flex w-full max-w-[90vw] flex-col items-center lg:max-w-[90%]">
+      {/* Foreground editorial metadata (z-20) */}
+      <div className="pointer-events-none relative z-20 mx-auto flex h-full w-full max-w-[1600px] flex-col items-center justify-between px-5 pt-5 pb-8 text-center sm:px-10 sm:pt-7 lg:px-14 lg:pt-8 lg:pb-[11svh] xl:px-20">
+        {/* Top subtle greeting & mobile/tablet secondary stack */}
+        <div className="flex w-full flex-col items-center">
           <p
             ref={greetingRef}
-            className="font-mono text-xs font-normal tracking-[0.16em] text-[var(--color-warm-grey)] will-change-[opacity,transform] sm:text-sm"
+            className="font-[family-name:var(--font-condensed)] text-sm font-medium tracking-[0.18em] text-[var(--color-black)]/70 uppercase will-change-[opacity,transform] sm:text-base"
             style={{ opacity: 0, transform: "translateY(14px)" }}
           >
             Hi, I&apos;m
           </p>
 
-          <h1
-            ref={nameRef}
-            className="mt-1.5 w-full font-serif text-[clamp(3.5rem,11vw,10rem)] font-normal leading-[0.92] tracking-[-0.03em] text-[var(--color-black)] will-change-[opacity,transform] sm:mt-2 lg:whitespace-nowrap"
-            style={{ opacity: 0, transform: "translateY(24px)" }}
-          >
-            Othman Haddaji
-          </h1>
-
-          {/* Mobile & Tablet secondary stack directly beneath heading */}
-          <div className="mt-3 flex flex-col items-center lg:hidden">
+          {/* Spacer matching the z-[6] heading height on mobile/tablet so subtitle sits below */}
+          <div className="mt-28 flex flex-col items-center sm:mt-36 lg:hidden">
             <p
-              className="hero-reveal-role font-mono text-base font-normal tracking-[-0.015em] text-[var(--color-warm-grey)] will-change-[opacity,transform] sm:text-lg"
+              className="hero-reveal-role font-[family-name:var(--font-condensed)] text-xl leading-[1.2] font-medium tracking-[0.02em] text-[var(--color-black)] uppercase will-change-[opacity,transform] sm:text-2xl"
               style={{ opacity: 0, transform: "translateY(16px)" }}
             >
               Software Developer &amp; AI Student.
             </p>
             <p
-              className="hero-reveal-tagline mt-1.5 max-w-[32ch] text-xs leading-relaxed font-normal text-[var(--color-warm-grey)] will-change-[opacity,transform] sm:text-sm"
+              className="hero-reveal-tagline mt-1.5 max-w-[32ch] font-[family-name:var(--font-condensed)] text-sm leading-[1.4] font-normal tracking-[0.02em] text-[var(--color-black)]/75 will-change-[opacity,transform] sm:text-base"
               style={{ opacity: 0, transform: "translateY(16px)" }}
             >
               Building software. Exploring artificial intelligence.
@@ -380,11 +343,11 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Desktop bottom flanking editorial metadata (keeps center portrait clear) */}
+        {/* Desktop bottom flanking editorial metadata */}
         <div className="hidden w-full items-end justify-between lg:grid lg:grid-cols-[1fr_minmax(380px,42vw)_1fr]">
           <div className="flex flex-col items-start text-left">
             <p
-              className="hero-reveal-role max-w-[26ch] font-mono text-[22px] leading-snug font-normal tracking-[-0.015em] text-[var(--color-warm-grey)] will-change-[opacity,transform]"
+              className="hero-reveal-role max-w-[26ch] font-[family-name:var(--font-condensed)] text-[26px] leading-[1.15] font-medium tracking-[0.015em] text-[var(--color-black)] uppercase will-change-[opacity,transform]"
               style={{ opacity: 0, transform: "translateY(18px)" }}
             >
               Software Developer &amp; AI Student.
@@ -395,7 +358,7 @@ export function HeroSection() {
 
           <div className="flex flex-col items-end justify-self-end text-right">
             <p
-              className="hero-reveal-tagline max-w-[27ch] text-base leading-relaxed font-normal tracking-[-0.01em] text-[var(--color-warm-grey)] will-change-[opacity,transform]"
+              className="hero-reveal-tagline max-w-[28ch] font-[family-name:var(--font-condensed)] text-[18px] leading-[1.35] font-normal tracking-[0.015em] text-[var(--color-black)]/75 will-change-[opacity,transform]"
               style={{ opacity: 0, transform: "translateY(18px)" }}
             >
               Building software. Exploring artificial intelligence.

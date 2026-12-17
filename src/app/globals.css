@@ -1,45 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* Strict Monochrome & Warm Editorial Palette */
+  /* Studio Editorial Palette */
+  --color-red-primary: #c00000;
+  --color-studio-light: #f2f2f2;
+  --color-studio-soft: #d9d9d9;
   --color-white: #ffffff;
-  --color-warm-white: #f8f5ef;
-  --color-bg-secondary: #f8f5ef;
-  --color-grey-light: #dcdcdc;
-  --color-grey-medium: #c0c0c0;
-  --color-grey-dark: #a9a9a9;
-  --color-warm-grey: #76736e;
   --color-black: #111111;
 
-  /* Reusable Semantic Tokens for Portfolio Sections */
-  --surface-primary: var(--color-white);
-  --surface-secondary: var(--color-warm-white);
-  --surface-stage-initial: var(--color-grey-medium);
-  --surface-stage-mid: var(--color-grey-light);
+  /* Reusable Semantic Tokens */
+  --surface-primary: var(--color-studio-light);
+  --surface-secondary: var(--color-white);
   --text-primary: var(--color-black);
-  --text-secondary: var(--color-warm-grey);
-  --border-subtle: var(--color-grey-light);
+  --accent-primary: var(--color-red-primary);
 }
 
 @theme inline {
-  --color-background: var(--surface-secondary);
+  --color-background: var(--surface-primary);
   --color-foreground: var(--text-primary);
-  --color-mono-white: var(--color-white);
-  --color-mono-warm-white: var(--color-warm-white);
-  --color-mono-surface: var(--color-bg-secondary);
-  --color-mono-light: var(--color-grey-light);
-  --color-mono-medium: var(--color-grey-medium);
-  --color-mono-dark: var(--color-grey-dark);
-  --color-mono-warm-grey: var(--color-warm-grey);
-  --color-mono-black: var(--color-black);
-  --font-serif: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+  --color-brand-red: var(--color-red-primary);
+  --color-brand-light: var(--color-studio-light);
+  --color-brand-soft: var(--color-studio-soft);
+  --color-brand-white: var(--color-white);
+  --color-brand-black: var(--color-black);
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-condensed: var(--font-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html,
 body {
-  background-color: var(--color-grey-medium);
+  background-color: var(--color-studio-light);
   color: var(--color-black);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -47,15 +39,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-black);
-  color: var(--color-warm-white);
-}
-
-/* Subtle photographic monochrome film grain overlay */
-.hero-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
+  background-color: var(--color-red-primary);
+  color: var(--color-white);
 }
 
 /* Soft radial studio lighting mask driven by GSAP CSS variables */
@@ -79,25 +64,99 @@ body {
   mask-repeat: no-repeat;
 }
 
-@keyframes scroll-line-pulse {
+@keyframes scroll-arrow-float {
   0%,
   100% {
-    transform: scaleY(0.45);
-    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.75;
   }
   50% {
-    transform: scaleY(1);
+    transform: translate3d(0, 5px, 0);
     opacity: 1;
   }
 }
 
-.animate-scroll-line {
-  animation: scroll-line-pulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  transform-origin: top center;
+/* Seamless 12-second Moving Studio Spotlight (left -> right -> left) */
+@keyframes moving-studio-spotlight {
+  0%,
+  100% {
+    transform: translate3d(-7%, -1.5%, 0) scale(0.98);
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(7%, 1%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Subtle secondary studio fill variation for continuous natural depth */
+@keyframes studio-fill-sweep {
+  0%,
+  100% {
+    transform: translate3d(5%, 1.5%, 0) scale(1.03);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(-5%, -1.5%, 0) scale(0.96);
+    opacity: 0.84;
+  }
+}
+
+.animate-scroll-arrow {
+  animation: scroll-arrow-float 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-studio-spotlight {
+  animation: moving-studio-spotlight 12s ease-in-out infinite;
+}
+
+.animate-studio-fill {
+  animation: studio-fill-sweep 12s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-scroll-line {
+  .animate-scroll-arrow,
+  .animate-studio-spotlight,
+  .animate-studio-fill,
+  .animate-marquee,
+  .animate-location-ping {
     animation: none;
   }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.group\/marquee:hover .animate-marquee,
+.group\/marquee:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes location-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-location-ping {
+  animation: location-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
